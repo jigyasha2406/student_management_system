@@ -6,10 +6,10 @@ ser=service()
 ser.create_table()
 
 while True:
-    print("1.press 1 to add student\n2. press 2 to view all the student\n3. press 3 to update the student\n4.press 4 to exit " )
+    print("1.press 1 to add student\n2. press 2 to view all the student\n3. press 3 to deleter the student\n4.press 4 to update the student\n5.Press 5 to exit " )
     option=int(input("enter the option"))
     if option==1:
-        #id=input("Enter the studrnt id")
+        id=input("Enter the studrnt id")
         name=input("Enter the student name")
         age=int(input("enter the age of the student"))
         course=input("enter the course")
@@ -21,10 +21,27 @@ while True:
     elif option==2:
         data=ser.view_student()
         print(data)
-    elif option==3:
-        id=(input("enter the id of the student"))
+    elif option == 3:
+        id = input("Enter ID of student to delete: ")
         ser.delete_student(id)
-        print("the student deleted succesfully")
+        print(" Student deleted successfully")
+    elif option == 4:
+        id = input("Enter ID of student to update: ")
+
+        print("Enter new details:")
+        name = input("Enter new name: ")
+        age = int(input("Enter new age: "))
+        course = input("Enter new course: ")
+        email = input("Enter new email: ")
+
+        obj = Student(id, name, age, course, email)
+        ser.update_details(obj)
+
+        print(" Student updated successfully")
+    elif option == 5:
+        print("Exiting...")
+        break
+
     else:
-        print("please enter the valid input")
+        print("Please enter a valid option")
     break

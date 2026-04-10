@@ -54,11 +54,10 @@ class service:
         cur = conn.cursor()
 
         cur.execute("DELETE FROM student WHERE id = ?", (id,))
-
+ 
         conn.commit()
         conn.close()
-    
-    
+  
 
 
 
@@ -66,19 +65,21 @@ class service:
 
 if __name__=="__main__":
     obj=service()
-    #obj.create_table()
+    obj.create_table()
     #print("Student table created successfully")
     #s=Student(1,"vishal",24,"Data SCience","vishal@gmail.com")
     #obj.add_student(s)
     #print("students details added successfully")
-    data=obj.view_student()
+    #data=obj.view_student()
     #print(f"the data is:{data}")
     #stu=Student(1,"Rahul",22,"bca","rahul@gmail.com")
     #obj.update_details(1,stu)
-    print(data)
+    #print(data)
     #obj.delete_student(1)
     #print("student deleted successfully")
     
+
+
 
 
     
